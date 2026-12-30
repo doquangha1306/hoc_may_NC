@@ -1,0 +1,300 @@
+.stApp {
+    background: #f4f7fc;
+    --navy: #152949;
+    --muted: #566b89;
+    --line: #e0e7f2;
+    --blue: #2959d9;
+}
+[data-testid="stHeader"] { background: transparent; }
+[data-testid="stMainBlockContainer"] {
+    max-width: 1320px;
+    padding: 1.5rem 3rem 2.5rem;
+}
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 16px;
+    padding: 19px 28px;
+    background: radial-gradient(ellipse 34% 110% at 82% 54%, #2564c4, transparent),
+                linear-gradient(107deg, #0c2145, #113877 68%, #113575);
+    color: white;
+    box-shadow: 0 6px 18px #102d6012;
+}
+.hero > img, .hero > .art {
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: -1;
+    height: 100%;
+    width: min(42%, 355px);
+    object-fit: contain;
+    object-position: right center;
+    background: right center / contain no-repeat;
+    pointer-events: none;
+}
+.wordmark, .stat, .breakdown, .legend-row, .group-label {
+    display: flex;
+    align-items: center;
+}
+.wordmark { gap: 8px; font-size: 16px; font-weight: 700; }
+.wordmark .symbol { width: 21px; height: 21px; }
+.wordmark span {
+    color: #c4ddff;
+    border-left: 1px solid #ffffff52;
+    padding-left: 16px;
+    margin-left: 7px;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+.hero h1 {
+    margin: 0;
+    font-size: clamp(26px, 2.5vw, 33px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    color: white;
+    padding: 6px 0 0;
+    line-height: 1.16;
+}
+.hero p { display: none; }
+.stTabs [role="tablist"] { gap: 2rem; }
+.stTabs [role="tab"] { padding: 0 4px 12px; height: 45px; color: var(--muted); }
+.stTabs [role="tab"] p { font-size: 16px; font-weight: 600; }
+.stTabs [role="tab"][aria-selected="true"] { color: var(--blue); }
+.stTabs [data-baseweb="tab-highlight"] { background: var(--blue); height: 3px; }
+.stTabs [role="tabpanel"] { padding-top: 1.35rem; }
+.stApp h2 { font-size: 1.55rem; color: var(--navy); letter-spacing: -.025em; padding: 0; }
+.stApp h3 { font-size: 1.2rem; color: var(--navy); padding: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.stat, [data-testid="stForm"], .st-key-donut, .st-key-ages, .st-key-chat,
+.st-key-result, [data-testid="stExpander"] details {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 3px 10px #172a4905;
+}
+.stat { padding: 20px; gap: 16px; }
+.stat-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    flex: none;
+}
+.stat strong {
+    display: block;
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    margin-top: 5px;
+    font-variant-numeric: tabular-nums;
+}
+.stat small { font-size: 15px; color: var(--muted); font-weight: 500; }
+.stat-label { color: var(--muted); font-size: 15px; font-weight: 500; }
+.st-key-ages, .st-key-donut, .st-key-chat, .st-key-result, [data-testid="stForm"] {
+    padding: 22px 24px;
+}
+.breakdown { justify-content: space-evenly; gap: 6%; min-height: 220px; }
+.ring {
+    width: min(46%, 186px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(#f34e70 var(--share), white var(--share) calc(var(--share) + .5%), #3968ed 0 99.5%, white 0);
+}
+.ring > div {
+    width: 72%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: white;
+    display: grid;
+    align-content: center;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+.ring strong { font-size: clamp(20px, 2.1vw, 29px); color: var(--navy); line-height: 1.2; }
+.legend { min-width: 42%; }
+.legend-row { color: var(--muted); gap: 8px; font-size: 15px; }
+.legend-row i { border-radius: 50%; width: 10px; height: 10px; }
+.legend strong { font-size: 21px; color: var(--navy); margin-right: 10px; }
+.legend section + section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.legend section { color: var(--muted); font-size: 15px; }
+.group-label { font-size: 17px; font-weight: 650; color: var(--blue); gap: 9px; }
+.group-label b { background: #edf3ff; padding: 3px 9px; border-radius: 7px; font-size: 14px; }
+[data-testid="stForm"] label p { font-size: 15px; }
+[data-testid="stFormSubmitButton"] button { min-height: 44px; }
+.stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] p,
+.stApp .stCaption p { color: var(--muted); }
+
+/* Trợ lý sức khỏe */
+.stApp .st-key-chat {
+    padding: 0;
+    overflow: hidden;
+    background: linear-gradient(90deg, #fff 65.5%, #f8faff 65.5%);
+    box-shadow: 0 6px 22px #233e7008;
+}
+.st-key-conversation { padding: 22px clamp(20px, 3vw, 44px); }
+.chat-welcome {
+    text-align: center;
+    padding: 22px 0 20px;
+}
+.chat-welcome img { display: block; margin: 0 auto 14px; }
+.stApp .chat-welcome h2 { margin: 0; font-size: clamp(22px, 2vw, 28px); line-height: 1.28; }
+.chat-welcome p {
+    max-width: 385px;
+    margin: 10px auto 0;
+    color: var(--muted);
+    line-height: 1.5;
+    text-wrap: balance;
+}
+.st-key-topics { padding: 26px 24px; border-left: 1px solid var(--line); }
+.st-key-topics .topic-title { font-size: 18px; margin: 0 0 4px; }
+.st-key-topics [data-testid="stVerticalBlock"], .st-key-topics { gap: 11px; }
+.st-key-topics button {
+    justify-content: flex-start;
+    text-align: left;
+    background: white;
+    gap: 11px;
+    padding: 10px 14px;
+    border: 1px solid #dfe7f5;
+    border-radius: 12px;
+    min-height: 56px;
+    color: #21385a;
+    box-shadow: 0 2px 4px #24375b04;
+    transition: border-color .15s, box-shadow .15s;
+}
+.st-key-topics button > div, .st-key-topics button [data-has-shortcut] {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+.st-key-topics button p { font-size: 15px; font-weight: 500; text-align: left; }
+.st-key-topics button::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    margin-left: auto;
+    border: solid #8095b3;
+    border-width: 1.5px 1.5px 0 0;
+    transform: rotate(45deg);
+}
+.st-key-topics button:hover, .st-key-topics button:focus-visible {
+    border-color: #85a8ff;
+    color: var(--blue);
+    box-shadow: 0 3px 12px #2657d512;
+}
+.st-key-topics button [data-testid="stIconMaterial"] {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    color: var(--ink, #2959d9);
+    background: var(--tint, #eaf1ff);
+    font-size: 20px;
+}
+.st-key-ask_ecg_heart { --ink: #df345e; --tint: #ffeaf0; }
+.st-key-ask_water_drop { --ink: #7444cb; --tint: #f2eeff; }
+.st-key-ask_glucose { --ink: #008474; --tint: #def8f2; }
+.st-key-ask_query_stats { --ink: #bc6300; --tint: #fff2de; }
+.st-key-conversation [data-testid="stChatInput"] {
+    overflow: hidden;
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #b6cbf8;
+    box-shadow: 0 5px 16px #294d9910;
+}
+.st-key-conversation [data-testid="stChatInput"]:focus-within {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px #2959d915;
+}
+.st-key-conversation [data-testid="stChatInput"] button {
+    background: var(--blue);
+    color: white;
+    border-radius: 11px;
+    width: 37px;
+    height: 37px;
+}
+.st-key-conversation [data-testid="stChatInput"] button:disabled { opacity: .55; }
+.user-bubble {
+    margin-left: auto;
+    width: fit-content;
+    max-width: 85%;
+    padding: 10px 16px;
+    background: var(--blue);
+    color: white;
+    border-radius: 16px 16px 4px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+.st-key-messages [data-testid="stChatMessage"] {
+    background: #f2f6fe;
+    border-radius: 4px 16px 16px;
+    padding: 14px;
+}
+.st-key-messages { scrollbar-width: thin; }
+@media (max-width: 1000px) {
+    .st-key-topics { padding: 18px 14px; }
+    .st-key-topics button { gap: 7px; padding: 8px; }
+    .st-key-topics button p { font-size: 14px; }
+}
+@media (max-width: 760px) {
+    .stApp .st-key-chat { background: white; }
+    .st-key-chat [data-testid="stColumn"] { min-width: 100%; }
+    .st-key-topics { background: #f8faff; border-left: none; border-top: 1px solid var(--line); padding: 16px; }
+    .st-key-conversation { padding: 16px; }
+    .chat-welcome { padding: 0 0 4px; }
+    .chat-welcome img { width: 115px; height: auto; margin-bottom: 8px; }
+    .stApp .chat-welcome h2 { font-size: 20px; text-wrap: balance; }
+    .chat-welcome p { font-size: 14px; }
+    .st-key-topics button { min-height: 46px; }
+}
+@media (max-width: 1120px) {
+    [data-testid="stMainBlockContainer"] { padding-inline: 1.5rem; }
+    .stat { padding: 16px 12px; gap: 10px; }
+    .stat-icon { width: 40px; height: 40px; }
+    .stat-label { font-size: 14px; }
+    .st-key-ages, .st-key-donut { padding: 18px 16px; }
+}
+@media (max-width: 920px) {
+    .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .legend strong { display: block; }
+    .legend-row { font-size: 13px; }
+}
+@media (max-width: 760px) {
+    [data-testid="stMainBlockContainer"] { padding: 1.25rem 14px 2rem; }
+    .hero { border-radius: 13px; padding: 15px 16px; }
+    .hero h1 { font-size: clamp(21px, 5vw, 25px); }
+    .hero > img, .hero > .art { width: 34%; right: -4%; }
+    .wordmark span { font-size: 10px; padding-left: 9px; margin: 0; letter-spacing: 1px; }
+    .wordmark { font-size: 16px; gap: 6px; }
+    .stTabs [role="tablist"] { gap: 12px; }
+    .stTabs [role="tab"] p { font-size: 14px; }
+    .stTabs [role="tab"] { padding-inline: 0; }
+    .stat { gap: 7px; padding: 13px 10px; }
+    .stat strong { font-size: 23px; }
+    .stat small, .stat-label { font-size: 13px; }
+    .stat-icon { width: 31px; height: 31px; border-radius: 10px; }
+    .stat-icon .symbol { width: 19px; }
+    .legend strong { display: inline; font-size: 18px; }
+    .st-key-chat, .st-key-result, [data-testid="stForm"] { padding: 16px; }
+}
+@media (max-width: 470px) {
+    .hero > img, .hero > .art { width: 132px; right: -22px; mask-image: linear-gradient(to right, transparent 24%, black 45%); }
+    .wordmark span { font-size: 9px; }
+}
+@media (max-width: 365px) {
+    .stat { flex-direction: column; align-items: flex-start; }
+    .hero > img, .hero > .art { display: none; }
+}
